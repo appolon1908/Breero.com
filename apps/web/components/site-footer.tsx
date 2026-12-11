@@ -1,6 +1,6 @@
 import { ShieldIcon } from "@breero/ui";
 import Link from "next/link";
-import { legalAddress, legalBusiness, legalIdentity } from "@/content/legal";
+import { legalBusiness, legalIdentity } from "@/content/legal";
 import { Logo } from "./brand/Logo";
 
 const groups = [
@@ -12,5 +12,5 @@ const groups = [
 ];
 
 export function SiteFooter() {
-  return <footer className="site-footer"><div className="footer__inner"><div className="footer__intro"><Logo light/><p>Home services, without the hassle.</p><span className="footer__trust"><ShieldIcon size={18} />Quote required. No online payment is required or collected.</span><p><strong>{legalIdentity}</strong><br/>{legalAddress}<br/><a href={`mailto:${legalBusiness.supportEmail}`}>{legalBusiness.supportEmail}</a><br/><a href={legalBusiness.corporateSite}>Codestra.co</a></p></div><div className="footer__links">{groups.map((group) => <div key={group.title}><h2>{group.title}</h2>{group.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</div>)}</div></div><div className="footer__legal"><span>© {new Date().getFullYear()} {legalIdentity}.</span><div><Link href="/privacy">Privacy</Link><Link href="/privacy-choices">Privacy choices</Link><Link href="/terms">Terms</Link><Link href="/service-fulfillment">Fulfillment</Link><Link href="/cookies">Cookies</Link><Link href="/accessibility">Accessibility</Link></div></div></footer>;
+  return <footer className="site-footer"><div className="footer__inner"><div className="footer__intro"><Logo light/><p>Home services, without the hassle.</p><span className="footer__trust"><ShieldIcon size={18} />Quote required. No online payment is required or collected.</span><p><strong>{legalIdentity}</strong><br/><a href={legalBusiness.supportPhoneHref}>{legalBusiness.supportPhone}</a><br/><a href={`mailto:${legalBusiness.supportEmail}`}>{legalBusiness.supportEmail}</a></p></div><div className="footer__links">{groups.map((group) => <div key={group.title}><h2>{group.title}</h2>{group.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</div>)}</div></div><div className="footer__legal"><span>© {new Date().getFullYear()} {legalIdentity}.</span><div><Link href="/privacy">Privacy</Link><Link href="/privacy-choices">Privacy choices</Link><Link href="/terms">Terms</Link><Link href="/service-fulfillment">Fulfillment</Link><Link href="/cookies">Cookies</Link><Link href="/accessibility">Accessibility</Link></div></div></footer>;
 }
