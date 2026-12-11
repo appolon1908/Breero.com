@@ -77,6 +77,7 @@ class Settings(BaseSettings):
     automatic_confirmed_bookings: bool = False
     provider_self_service_enabled: bool = False
     marketplace_matching_enabled: bool = False
+    referral_marketplace_enabled: bool = False
     marketplace_messaging_enabled: bool = False
     marketplace_reviews_enabled: bool = False
     transactional_email_mode: str = "controlled_canary"
