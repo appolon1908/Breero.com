@@ -78,7 +78,8 @@ class ServiceRequestCreate(TrackingFields):
     postal_code: str = Field(pattern=r"^\d{5}(?:-\d{4})?$")
     requested_date: date | None = None
     requested_timing: str | None = Field(default=None, max_length=200)
-    contact_preference: Literal["email", "phone", "text"]
+    # "text" stays accepted for older clients; the website offers email, phone and WhatsApp only.
+    contact_preference: Literal["email", "phone", "whatsapp", "text"]
 
     @field_validator("state")
     @classmethod
