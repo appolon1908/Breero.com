@@ -32,11 +32,6 @@ const US_STATES = [
   "WV", "WI", "WY",
 ] as const;
 
-const TRANSACTIONAL_SMS_DISCLOSURE =
-  "I agree to receive recurring automated appointment and service-status text messages from BREERO at the number provided. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.";
-const MARKETING_SMS_DISCLOSURE =
-  "I agree to receive recurring automated promotional and marketing text messages from BREERO at the number provided. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. Marketing SMS is currently disabled.";
-
 function value(data: FormData, key: string): string {
   return String(data.get(key) ?? "").trim();
 }
@@ -74,16 +69,8 @@ function ConsentFields() {
           {" "}I agree to receive appointment and service-status email from BREERO.
         </label>
         <label>
-          <input name="transactional_sms_consent" type="checkbox" />
-          {" "}{TRANSACTIONAL_SMS_DISCLOSURE} See <a href="/sms-terms">SMS Terms</a> and <a href="/privacy">Privacy Policy</a>.
-        </label>
-        <label>
           <input name="marketing_email_consent" type="checkbox" />
           {" "}I separately agree to marketing email. Marketing email is currently disabled.
-        </label>
-        <label>
-          <input name="marketing_sms_consent" type="checkbox" />
-          {" "}{MARKETING_SMS_DISCLOSURE} See <a href="/sms-terms">SMS Terms</a> and <a href="/privacy">Privacy Policy</a>.
         </label>
       </fieldset>
     </>
@@ -188,13 +175,10 @@ export function PublicIntakeForm({ kind }: { kind: PublicSubmissionKind }) {
       customer_timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       transactional_contact_allowed: data.get("transactional_contact_allowed") === "on",
       transactional_email_consent: data.get("transactional_email_consent") === "on",
-      transactional_sms_consent: data.get("transactional_sms_consent") === "on",
+      // BREERO contacts customers by phone, email and WhatsApp only; the form offers no SMS consent.
+      transactional_sms_consent: false,
       marketing_email_consent: data.get("marketing_email_consent") === "on",
-      marketing_sms_consent: data.get("marketing_sms_consent") === "on",
-      consent_disclosures: {
-        transactional_sms: TRANSACTIONAL_SMS_DISCLOSURE,
-        marketing_sms: MARKETING_SMS_DISCLOSURE,
-      },
+      marketing_sms_consent: false,
       marketing_consent: false,
       sms_consent: false,
       email_consent: false,
@@ -378,7 +362,6 @@ export function PublicIntakeForm({ kind }: { kind: PublicSubmissionKind }) {
             <select name="contact_preference">
               <option value="email">Email</option>
               <option value="phone">Phone</option>
-              <option value="text">Text</option>
             </select>
           </label>
         </>
