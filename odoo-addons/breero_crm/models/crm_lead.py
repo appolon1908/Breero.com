@@ -16,7 +16,7 @@ class CrmLead(models.Model):
     x_breero_sync_status = fields.Selection([("delivered", "Delivered"), ("possible_duplicate", "Possible duplicate"), ("failed", "Failed")], readonly=True)
     x_breero_sync_error_code = fields.Char(readonly=True)
     x_breero_customer_id = fields.Char(index=True, copy=False)
-    x_breero_contact_preference = fields.Selection([("email", "Email"), ("phone", "Phone"), ("text", "Text")])
+    x_breero_contact_preference = fields.Selection([("email", "Email"), ("phone", "Phone"), ("whatsapp", "WhatsApp"), ("text", "Text")])
     x_breero_language = fields.Char()
     x_breero_customer_timezone = fields.Char()
     x_breero_service_id = fields.Char()

@@ -3,6 +3,10 @@ export const legalBusiness = {
   operator: "Codestra LLC",
   corporateSite: "https://codestra.co",
   supportEmail: "support@breero.com",
+  supportPhoneDisplay: "+1 (888) 383-7178",
+  supportPhoneTel: "+18883837178",
+  whatsappDisplay: "+1 (346) 587-6160",
+  whatsappUrl: "https://wa.me/13465876160",
   address: {
     line1: "20633 Longenbaugh Rd",
     city: "Cypress",

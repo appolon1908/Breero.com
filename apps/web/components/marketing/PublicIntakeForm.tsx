@@ -2,6 +2,7 @@
 
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import type { PublicCapabilities } from "@breero/types";
+import { legalBusiness } from "@/content/legal";
 import { intakeServices } from "@/content/services";
 import {
   endpointForSubmission,
@@ -362,8 +363,10 @@ export function PublicIntakeForm({ kind }: { kind: PublicSubmissionKind }) {
             <select name="contact_preference">
               <option value="email">Email</option>
               <option value="phone">Phone</option>
+              <option value="whatsapp">WhatsApp</option>
             </select>
           </label>
+          <p className="mk-intake__disclosure">Prefer to chat now? <a href={legalBusiness.whatsappUrl} target="_blank" rel="noopener noreferrer">Message BREERO on WhatsApp</a>.</p>
         </>
       )}
 

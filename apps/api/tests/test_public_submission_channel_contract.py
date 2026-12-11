@@ -69,3 +69,24 @@ def test_text_preference_with_sms_consent_is_valid() -> None:
     )
 
     validate_channel_contract(request)
+
+
+def test_whatsapp_preference_needs_no_sms_consent() -> None:
+    request = ServiceRequestCreate(
+        name="WhatsApp preference customer",
+        email="whatsapp-preference@example.com",
+        phone="+1 281 555 0199",
+        service_slug="plumbing",
+        service_description="A request that asks to be contacted on WhatsApp.",
+        address_line1="1 Main Street",
+        city="Houston",
+        state="TX",
+        postal_code="77002",
+        contact_preference="whatsapp",
+        source_url="https://breero.com/request-service",
+        transactional_contact_allowed=True,
+        policy_version=DEFAULT_CONSENT_POLICY_VERSION,
+    )
+
+    validate_channel_contract(request)
+    assert request.contact_preference == "whatsapp"
