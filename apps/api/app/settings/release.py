@@ -27,6 +27,7 @@ def disabled_release_flags(settings: Any) -> dict[str, bool]:
         "AUTOMATIC_CONFIRMED_BOOKINGS": settings.automatic_confirmed_bookings,
         "PROVIDER_SELF_SERVICE_ENABLED": settings.provider_self_service_enabled,
         "MARKETPLACE_MATCHING_ENABLED": settings.marketplace_matching_enabled,
+        "REFERRAL_MARKETPLACE_ENABLED": settings.referral_marketplace_enabled,
         "MARKETPLACE_MESSAGING_ENABLED": settings.marketplace_messaging_enabled,
         "MARKETPLACE_REVIEWS_ENABLED": settings.marketplace_reviews_enabled,
         "MARKETING_EMAIL_ENABLED": settings.marketing_email_enabled,

@@ -137,6 +137,7 @@ def test_stripe_keys_cannot_mix_test_and_live_modes():
         "automatic_confirmed_bookings",
         "provider_self_service_enabled",
         "marketplace_matching_enabled",
+        "referral_marketplace_enabled",
         "marketplace_messaging_enabled",
         "marketplace_reviews_enabled",
         "marketing_email_enabled",

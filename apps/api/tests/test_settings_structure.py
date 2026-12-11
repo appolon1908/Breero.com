@@ -49,6 +49,7 @@ def test_release_boundary_lists_every_high_risk_capability() -> None:
         "AUTOMATIC_CONFIRMED_BOOKINGS",
         "PROVIDER_SELF_SERVICE_ENABLED",
         "MARKETPLACE_MATCHING_ENABLED",
+        "REFERRAL_MARKETPLACE_ENABLED",
         "MARKETPLACE_MESSAGING_ENABLED",
         "MARKETPLACE_REVIEWS_ENABLED",
         "MARKETING_EMAIL_ENABLED",
